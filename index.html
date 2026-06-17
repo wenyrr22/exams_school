@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Репетиторский центр — Подготовка к ЕГЭ и ОГЭ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:#fff;color:#071330;-webkit-font-smoothing:antialiased;font-size:18px;line-height:1.6}
+::selection{background:#FF6B2C;color:#fff}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+button{border:none;cursor:pointer;font-family:inherit}
+.container{max-width:1280px;margin:0 auto;padding:0 20px}
+@media(min-width:640px){.container{padding:0 32px}}
+@media(min-width:1024px){.container{padding:0 48px}}
+
+/* Header */
+.header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,0,0,0.04);transition:box-shadow .3s}
+.header.scrolled{box-shadow:0 1px 0 0 rgba(0,0,0,0.06)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:80px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;border-radius:12px;background:#FF6B2C;display:flex;align-items:center;justify-content:center}
+.logo-icon svg{width:20px;height:20px;color:#fff;fill:currentColor}
+.logo-text{font-size:18px;font-weight:700;color:#071330}
+.nav{display:none;align-items:center;gap:32px}
+@media(min-width:768px){.nav{display:flex}}
+.nav a{font-size:15px;font-weight:500;color:#64748B;transition:color .2s}
+.nav a:hover{color:#071330}
+.btn-primary{display:inline-flex;align-items:center;padding:10px 24px;background:#FF6B2C;color:#fff;font-size:15px;font-weight:600;border-radius:999px;transition:all .2s;box-shadow:0 2px 8px rgba(255,107,44,0.3)}
+.btn-primary:hover{background:#e55a1f;box-shadow:0 4px 16px rgba(255,107,44,0.4)}
+.btn-outline{display:inline-flex;align-items:center;padding:14px 28px;background:#fff;color:#071330;font-size:15px;font-weight:600;border-radius:999px;border:1px solid #E5E7EB;transition:all .2s}
+.btn-outline:hover{border-color:#FF6B2C;color:#FF6B2C}
+.btn-mobile{display:flex;padding:8px;border-radius:12px;background:none}
+.btn-mobile:hover{background:#f3f4f6}
+@media(min-width:768px){.btn-mobile{display:none}}
+.mobile-menu{display:none;padding:16px 20px;background:#fff;border-top:1px solid #f3f4f6}
+.mobile-menu.active{display:block}
+.mobile-menu a{display:block;padding:12px 16px;font-size:15px;font-weight:500;color:#374151;border-radius:12px;transition:all .2s}
+.mobile-menu a:hover{background:rgba(255,107,44,0.05);color:#FF6B2C}
+.mobile-menu .btn-primary{display:block;text-align:center;margin-top:12px;padding:12px 24px}
+
+/* Hero */
+.hero{padding-top:160px;padding-bottom:64px;overflow:hidden}
+@media(min-width:768px){.hero{padding-top:160px;padding-bottom:96px}}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
+@media(min-width:1024px){.hero-grid{grid-template-columns:1fr 1fr;gap:64px}}
+.hero h1{font-size:40px;font-weight:800;line-height:1.1;letter-spacing:-0.02em;color:#071330}
+@media(min-width:640px){.hero h1{font-size:48px}}
+@media(min-width:1024px){.hero h1{font-size:64px}}
+.hero h1 span{color:#FF6B2C}
+.hero p{margin-top:24px;font-size:18px;color:#64748B;max-width:480px;line-height:1.7}
+.hero-btns{margin-top:32px;display:flex;flex-wrap:wrap;gap:16px}
+.hero-img{position:relative;max-width:500px;margin:0 auto}
+@media(min-width:1024px){.hero-img{margin:0}}
+.hero-img img{border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,0.1)}
+.hero-img::before{content:'';position:absolute;bottom:-20px;left:-20px;width:80px;height:80px;background:rgba(255,107,44,0.1);border-radius:20px;z-index:-1}
+.hero-img::after{content:'';position:absolute;top:-20px;right:-20px;width:112px;height:112px;background:rgba(255,107,44,0.05);border-radius:50%;z-index:-1}
+.kpi-row{margin-top:64px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(min-width:768px){.kpi-row{grid-template-columns:repeat(4,1fr);gap:20px}}
+.kpi-card{background:#fff;border-radius:20px;padding:20px;text-align:center;border:1px solid #f3f4f6;box-shadow:0 2px 12px rgba(0,0,0,0.04);transition:box-shadow .3s}
+.kpi-card:hover{box-shadow:0 4px 20px rgba(0,0,0,0.08)}
+.kpi-card .num{font-size:32px;font-weight:800;color:#FF6B2C;line-height:1}
+@media(min-width:768px){.kpi-card .num{font-size:36px}}
+.kpi-card .label{margin-top:8px;font-size:14px;color:#64748B}
+
+/* Sections */
+.section{padding:80px 0}
+@media(min-width:768px){.section{padding:140px 0}}
+.section-alt{background:rgba(249,250,251,0.6)}
+.section-title{text-align:center;margin-bottom:64px}
+.section-title h2{font-size:32px;font-weight:800;letter-spacing:-0.02em;color:#071330}
+@media(min-width:768px){.section-title h2{font-size:44px}}
+.section-title p{margin-top:16px;font-size:18px;color:#64748B;max-width:560px;margin-left:auto;margin-right:auto}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(min-width:768px){.steps{grid-template-columns:repeat(4,1fr);gap:24px}}
+.step{background:#fff;border-radius:20px;padding:24px;text-align:center;border:1px solid #f3f4f6;box-shadow:0 2px 12px rgba(0,0,0,0.04);transition:all .3s;position:relative}
+.step:hover{box-shadow:0 8px 30px rgba(0,0,0,0.08);transform:translateY(-4px)}
+.step-icon{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;background:rgba(255,107,44,0.1);color:#FF6B2C;margin-bottom:16px;transition:all .3s}
+.step:hover .step-icon{background:#FF6B2C;color:#fff}
+.step-num{font-size:12px;font-weight:700;color:#FF6B2C;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px}
+.step h3{font-size:20px;font-weight:700;color:#071330}
+.step p{margin-top:6px;font-size:14px;color:#64748B}
+@media(min-width:768px){.step:not(:last-child)::after{content:'›';position:absolute;right:-14px;top:50%;transform:translateY(-50%);font-size:24px;color:#d1d5db}}
+
+/* Subjects */
+.subjects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(min-width:768px){.subjects{grid-template-columns:repeat(4,1fr);gap:20px}}
+.subject{background:#fff;border-radius:20px;padding:20px;border:1px solid #f3f4f6;box-shadow:0 2px 12px rgba(0,0,0,0.04);cursor:pointer;transition:all .3s}
+.subject:hover{border-color:rgba(255,107,44,0.3);box-shadow:0 8px 30px rgba(0,0,0,0.08);transform:translateY(-4px)}
+.subject-icon{width:48px;height:48px;border-radius:12px;background:rgba(255,107,44,0.1);color:#FF6B2C;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.subject h3{font-size:16px;font-weight:700;color:#071330}
+.subject p{margin-top:4px;font-size:13px;color:#64748B;line-height:1.5}
+.more-link{display:block;text-align:center;margin-top:40px;font-size:15px;font-weight:600;color:#FF6B2C;transition:all .2s}
+.more-link:hover{letter-spacing:1px}
+
+/* Teachers */
+.teachers{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(min-width:768px){.teachers{grid-template-columns:repeat(4,1fr)}}
+.teacher{background:#fff;border-radius:20px;overflow:hidden;border:1px solid #f3f4f6;box-shadow:0 2px 12px rgba(0,0,0,0.04);transition:all .3s}
+.teacher:hover{box-shadow:0 12px 40px rgba(0,0,0,0.1);transform:translateY(-6px)}
+.teacher-photo{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden}
+.teacher-photo img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+.teacher:hover .teacher-photo img{transform:scale(1.05)}
+.teacher-info{padding:20px}
+.teacher-info h3{font-size:17px;font-weight:700;color:#071330}
+.teacher-info .subj{color:#FF6B2C;font-weight:500;font-size:14px}
+.teacher-meta{margin-top:12px;display:flex;align-items:center;justify-content:space-between}
+.teacher-meta .exp{font-size:13px;color:#94A3B8}
+.teacher-meta .rating{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:700;color:#071330}
+.star{color:#fbbf24;fill:#fbbf24;width:16px;height:16px}
+.teacher-btn{margin-top:16px;width:100%;padding:10px;background:#f9fafb;color:#071330;font-size:13px;font-weight:600;border-radius:12px;transition:all .2s}
+.teacher-btn:hover{background:#FF6B2C;color:#fff}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(min-width:768px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:#fff;border-radius:20px;padding:24px;text-align:center;border:1px solid #f3f4f6;box-shadow:0 2px 12px rgba(0,0,0,0.04);transition:all .3s}
+.stat:hover{box-shadow:0 12px 40px rgba(0,0,0,0.1);transform:translateY(-4px)}
+.stat-icon{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;background:rgba(255,107,44,0.1);color:#FF6B2C;margin-bottom:16px;transition:all .3s}
+.stat:hover .stat-icon{background:#FF6B2C;color:#fff}
+.stat .num{font-size:36px;font-weight:800;color:#FF6B2C;line-height:1}
+@media(min-width:768px){.stat .num{font-size:42px}}
+.stat .label{margin-top:12px;font-size:14px;color:#64748B;font-weight:500}
+
+/* Pricing */
+.pricing{display:grid;grid-template-columns:1fr;gap:24px;max-width:1024px;margin:0 auto}
+@media(min-width:768px){.pricing{grid-template-columns:repeat(3,1fr)}}
+.plan{background:#fff;border-radius:24px;padding:28px;transition:all .3s;border:1px solid #f3f4f6;box-shadow:0 2px 12px rgba(0,0,0,0.04);position:relative}
+.plan:hover{box-shadow:0 12px 40px rgba(0,0,0,0.1);transform:translateY(-6px)}
+.plan.popular{border:2px solid #FF6B2C;box-shadow:0 20px 60px rgba(255,107,44,0.15)}
+.plan-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#FF6B2C;color:#fff;font-size:12px;font-weight:700;padding:4px 20px;border-radius:999px;box-shadow:0 4px 12px rgba(255,107,44,0.3)}
+.plan h3{font-size:20px;font-weight:700;color:#071330}
+.plan-price{margin-top:20px;display:flex;align-items:baseline;gap:4px}
+.plan-price .amount{font-size:40px;font-weight:800;color:#FF6B2C;line-height:1}
+.plan-price .period{font-size:14px;color:#94A3B8}
+.plan-features{margin-top:24px;list-style:none}
+.plan-features li{display:flex;align-items:flex-start;gap:10px;font-size:15px;color:#4b5563;padding:6px 0}
+.plan-features li::before{content:'✓';color:#22C55E;font-weight:700;flex-shrink:0}
+.plan-btn{margin-top:28px;width:100%;padding:14px;border-radius:999px;font-size:15px;font-weight:600;transition:all .3s}
+.plan-btn.primary{background:#FF6B2C;color:#fff;box-shadow:0 4px 16px rgba(255,107,44,0.3)}
+.plan-btn.primary:hover{background:#e55a1f;box-shadow:0 6px 24px rgba(255,107,44,0.4)}
+.plan-btn.secondary{background:#f9fafb;color:#071330}
+.plan-btn.secondary:hover{background:#FF6B2C;color:#fff}
+
+/* LMS */
+.lms{display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
+@media(min-width:1024px){.lms{grid-template-columns:1fr 1fr;gap:64px}}
+.lms-badge{display:inline-block;padding:6px 16px;background:rgba(255,107,44,0.1);color:#FF6B2C;font-size:13px;font-weight:600;border-radius:999px;margin-bottom:20px}
+.lms h2{font-size:32px;font-weight:800;line-height:1.15;letter-spacing:-0.02em;color:#071330}
+@media(min-width:768px){.lms h2{font-size:44px}}
+.lms h2 span{color:#FF6B2C}
+.lms>p{margin-top:20px;font-size:18px;color:#64748B;line-height:1.7}
+.lms-features{margin-top:32px;display:flex;flex-direction:column;gap:12px}
+.lms-feat{display:flex;align-items:center;gap:14px;padding:12px;border-radius:12px;transition:background .2s}
+.lms-feat:hover{background:rgba(255,107,44,0.05)}
+.lms-feat-icon{width:40px;height:40px;border-radius:12px;background:rgba(255,107,44,0.1);color:#FF6B2C;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.lms-feat span{font-size:16px;font-weight:500;color:#071330}
+.lms-link{margin-top:32px;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#FF6B2C;transition:gap .2s}
+.lms-link:hover{gap:12px}
+.lms-mockup{background:linear-gradient(135deg,rgba(255,107,44,0.05),rgba(255,107,44,0.1));border-radius:28px;padding:32px 48px}
+.lms-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.08)}
+.lms-card-bar{background:#f9fafb;padding:12px 20px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #f3f4f6}
+.dot{width:12px;height:12px;border-radius:50%}
+.dot-red{background:#f87171}
+.dot-yellow{background:#fbbf24}
+.dot-green{background:#4ade80}
+.lms-card-bar span{margin-left:12px;font-size:12px;color:#94A3B8;font-family:monospace}
+.lms-card-body{padding:20px;display:flex;flex-direction:column;gap:12px}
+.lms-row{display:flex;align-items:center;justify-content:space-between;padding:14px;background:#f9fafb;border-radius:12px}
+.lms-row-left{display:flex;align-items:center;gap:12px}
+.lms-row-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+.lms-row-icon.blue{background:#93c5fd}
+.lms-row-icon.red{background:#fca5a5}
+.lms-row-icon.violet{background:#c4b5fd}
+.lms-row-text .name{font-size:14px;font-weight:600;color:#071330}
+.lms-row-text .theme{font-size:12px;color:#94A3B8}
+.lms-row-pct{font-size:14px;font-weight:700}
+.lms-row-pct.green{color:#22C55E}
+.lms-row-pct.orange{color:#FF6B2C}
+.lms-progress{margin:20px;padding:16px;background:rgba(255,107,44,0.05);border-radius:12px}
+.lms-progress-label{font-size:12px;font-weight:600;color:#64748B;margin-bottom:10px}
+.lms-progress-bar{width:100%;background:#e5e7eb;border-radius:999px;height:10px}
+.lms-progress-fill{height:10px;background:#FF6B2C;border-radius:999px;width:72%}
+.lms-progress-pct{text-align:right;font-size:12px;font-weight:700;color:#FF6B2C;margin-top:6px}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,#FF6B2C,#e55a1f);border-radius:28px;padding:48px 32px;overflow:hidden;position:relative}
+@media(min-width:768px){.cta{padding:56px 56px}}
+.cta::before,.cta::after{content:'';position:absolute;border:2px solid rgba(255,255,255,0.15);border-radius:50%}
+.cta::before{width:160px;height:160px;top:40px;right:40px}
+.cta::after{width:96px;height:96px;bottom:40px;left:40px}
+.cta-inner{display:grid;grid-template-columns:1fr;gap:40px;align-items:center;position:relative;z-index:1}
+@media(min-width:1024px){.cta-inner{grid-template-columns:1fr 1fr}}
+.cta-badge{display:inline-block;padding:6px 16px;background:rgba(255,255,255,0.2);color:#fff;font-size:13px;font-weight:600;border-radius:999px;margin-bottom:20px}
+.cta h2{font-size:32px;font-weight:800;line-height:1.15;color:#fff;letter-spacing:-0.02em}
+@media(min-width:768px){.cta h2{font-size:44px}}
+.cta-desc{margin-top:20px;font-size:18px;color:rgba(255,255,255,0.8);line-height:1.7;max-width:480px}
+.cta-list{margin-top:24px;list-style:none;display:flex;flex-direction:column;gap:12px}
+.cta-list li{display:flex;align-items:center;gap:10px;font-size:15px;color:rgba(255,255,255,0.9)}
+.cta-list li::before{content:'✓';font-weight:700}
+.cta-form{background:#fff;border-radius:24px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.cta-form .field{margin-bottom:16px}
+.cta-form label{display:block;font-size:14px;font-weight:500;color:#374151;margin-bottom:6px}
+.cta-form input,.cta-form select{width:100%;padding:12px 16px;border-radius:12px;border:1px solid #e5e7eb;font-size:15px;font-family:inherit;outline:none;transition:all .2s}
+.cta-form input:focus,.cta-form select:focus{border-color:#FF6B2C;box-shadow:0 0 0 3px rgba(255,107,44,0.1)}
+.cta-form .submit{width:100%;padding:14px;background:#FF6B2C;color:#fff;font-size:15px;font-weight:600;border-radius:999px;margin-top:4px;transition:all .2s;box-shadow:0 4px 16px rgba(255,107,44,0.3)}
+.cta-form .submit:hover{background:#e55a1f;box-shadow:0 6px 24px rgba(255,107,44,0.4)}
+.cta-form .note{font-size:12px;color:#94A3B8;text-align:center;margin-top:12px}
+.toast{display:none;margin-top:16px;padding:14px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);border-radius:12px;text-align:center;font-size:14px;font-weight:600;color:#22C55E}
+.toast.show{display:block}
+
+/* Footer */
+.footer{background:#071330;color:#fff;padding-top:80px;padding-bottom:32px}
+.footer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:40px}
+@media(min-width:768px){.footer-grid{grid-template-columns:repeat(4,1fr)}}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.footer-logo .logo-icon{width:36px;height:36px;border-radius:12px;background:#FF6B2C;display:flex;align-items:center;justify-content:center}
+.footer-logo .logo-icon svg{width:20px;height:20px;color:#fff;fill:currentColor}
+.footer-logo span{font-size:16px;font-weight:700}
+.footer-about{font-size:14px;color:#94A3B8;line-height:1.7}
+.footer h4{font-size:15px;font-weight:700;margin-bottom:20px}
+.footer ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer ul a{font-size:14px;color:#94A3B8;transition:color .2s}
+.footer ul a:hover{color:#FF6B2C}
+.footer-bottom{margin-top:56px;padding-top:32px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;align-items:center;gap:16px}
+@media(min-width:768px){.footer-bottom{flex-direction:row;justify-content:space-between}}
+.footer-copy{font-size:13px;color:#64748B}
+.footer-social{display:flex;gap:12px}
+.footer-social a{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;transition:background .2s}
+.footer-social a:hover{background:#FF6B2C}
+.footer-social a svg{width:16px;height:16px;fill:#fff}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon"><svg viewBox="0 0 20 20"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0z"/></svg></div>
+      <span class="logo-text">Репетиторский центр</span>
+    </a>
+    <nav class="nav">
+      <a href="#subjects">Предметы</a>
+      <a href="#teachers">Преподаватели</a>
+      <a href="#results">Результаты</a>
+      <a href="#pricing">Тарифы</a>
+    </nav>
+    <a href="#trial" class="btn-primary" style="display:none" id="navBtn">Записаться</a>
+    <style>#navBtn{display:none}@media(min-width:768px){#navBtn{display:inline-flex}}</style>
+    <button class="btn-mobile" onclick="document.getElementById('mobMenu').classList.toggle('active')">
+      <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobMenu">
+    <a href="#subjects" onclick="mobMenu.classList.remove('active')">Предметы</a>
+    <a href="#teachers" onclick="mobMenu.classList.remove('active')">Преподаватели</a>
+    <a href="#results" onclick="mobMenu.classList.remove('active')">Результаты</a>
+    <a href="#pricing" onclick="mobMenu.classList.remove('active')">Тарифы</a>
+    <a href="#trial" class="btn-primary" onclick="mobMenu.classList.remove('active')">Записаться</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <h1>Поступай туда,<br><span>куда мечтаешь</span></h1>
+        <p>Эффективная подготовка к ЕГЭ и ОГЭ с личным планом обучения</p>
+        <div class="hero-btns">
+          <a href="#trial" class="btn-primary" style="padding:14px 28px;font-size:16px">Записаться на пробный урок</a>
+          <a href="#pricing" class="btn-outline">Пробный урок бесплатно</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="images/student.png" alt="Ученик" width="500" height="600">
+      </div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="num">76.4</div><div class="label">Средний балл ЕГЭ</div></div>
+      <div class="kpi-card"><div class="num">92%</div><div class="label">Поступают в вузы</div></div>
+      <div class="kpi-card"><div class="num">98%</div><div class="label">Рекомендуют друзьям</div></div>
+      <div class="kpi-card"><div class="num">4.8</div><div class="label">Рейтинг на отзыв</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- How We Work -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-title"><h2>Как мы работаем</h2></div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg></div>
+        <div class="step-num">Шаг 01</div>
+        <h3>Диагностика</h3>
+        <p>Определяем текущий уровень знаний</p>
+      </div>
+      <div class="step">
+        <div class="step-icon"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
+        <div class="step-num">Шаг 02</div>
+        <h3>План</h3>
+        <p>Персональная программа обучения</p>
+      </div>
+      <div class="step">
+        <div class="step-icon"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg></div>
+        <div class="step-num">Шаг 03</div>
+        <h3>Обучение</h3>
+        <p>Индивидуальные занятия и практика</p>
+      </div>
+      <div class="step">
+        <div class="step-icon"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg></div>
+        <div class="step-num">Шаг 04</div>
+        <h3>Результат</h3>
+        <p>Высокие баллы и поступление</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Subjects -->
+<section class="section" id="subjects">
+  <div class="container">
+    <div class="section-title">
+      <h2>Предметы</h2>
+      <p>Подготовка по всем основным предметам ЕГЭ и ОГЭ</p>
+    </div>
+    <div class="subjects">
+      <div class="subject"><div class="subject-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></div><h3>Математика</h3><p>Базовый и профильный уровень</p></div>
+      <div class="subject"><div class="subject-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></div><h3>Русский язык</h3><p>Грамотность и подготовка к сочинению</p></div>
+      <div class="subject"><div class="subject-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg></div><h3>Обществознание</h3><p>Теория и практика общественных наук</p></div>
+      <div class="subject"><div class="subject-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><h3>Физика</h3><p>Законы природы и задачи</p></div>
+      <div class="subject"><div class="subject-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg></div><h3>Информатика</h3><p>Программирование и алгоритмы</p></div>
+      <div class="subject"><div class="subject-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><h3>Английский язык</h3><p>Грамматика, лексика, аудирование</p></div>
+      <div class="subject"><div class="subject-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg></div><h3>Химия</h3><p>Элементы, реакции, формулы</p></div>
+      <div class="subject"><div class="subject-icon"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg></div><h3>Биология</h3><p>Живые организмы и экология</p></div>
+    </div>
+    <a href="#" class="more-link">Все предметы →</a>
+  </div>
+</section>
+
+<!-- Teachers -->
+<section class="section section-alt" id="teachers">
+  <div class="container">
+    <div class="section-title">
+      <h2>Преподаватели</h2>
+      <p>Профессиональные педагоги с проверенным опытом</p>
+    </div>
+    <div class="teachers">
+      <div class="teacher">
+        <div class="teacher-photo"><img src="images/teacher_1.png" alt="Анна Петрова"></div>
+        <div class="teacher-info">
+          <h3>Анна Петрова</h3>
+          <div class="subj">Математика</div>
+          <div class="teacher-meta"><span class="exp">8 лет опыта</span><span class="rating"><svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>4.9</span></div>
+          <button class="teacher-btn">Подробнее</button>
+        </div>
+      </div>
+      <div class="teacher">
+        <div class="teacher-photo"><img src="images/teacher_2.png" alt="Игорь Серов"></div>
+        <div class="teacher-info">
+          <h3>Игорь Серов</h3>
+          <div class="subj">Физика</div>
+          <div class="teacher-meta"><span class="exp">12 лет опыта</span><span class="rating"><svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>4.8</span></div>
+          <button class="teacher-btn">Подробнее</button>
+        </div>
+      </div>
+      <div class="teacher">
+        <div class="teacher-photo"><img src="images/teacher_3.png" alt="Мария Иванова"></div>
+        <div class="teacher-info">
+          <h3>Мария Иванова</h3>
+          <div class="subj">Русский язык</div>
+          <div class="teacher-meta"><span class="exp">10 лет опыта</span><span class="rating"><svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>4.9</span></div>
+          <button class="teacher-btn">Подробнее</button>
+        </div>
+      </div>
+      <div class="teacher">
+        <div class="teacher-photo"><img src="images/teacher_4.png" alt="Дмитрий Козлов"></div>
+        <div class="teacher-info">
+          <h3>Дмитрий Козлов</h3>
+          <div class="subj">Обществознание</div>
+          <div class="teacher-meta"><span class="exp">6 лет опыта</span><span class="rating"><svg class="star" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>4.7</span></div>
+          <button class="teacher-btn">Подробнее</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Results -->
+<section class="section" id="results">
+  <div class="container">
+    <div class="section-title">
+      <h2>Результаты учеников</h2>
+      <p>Цифры, которыми мы гордимся</p>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-icon"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div>
+        <div class="num">76.4</div>
+        <div class="label">Средний балл ЕГЭ</div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></div>
+        <div class="num">92%</div>
+        <div class="label">Поступление в вузы</div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+        <div class="num">150+</div>
+        <div class="label">Выпускников в год</div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg></div>
+        <div class="num">30+</div>
+        <div class="label">Топ-вузов страны</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="section section-alt" id="pricing">
+  <div class="container">
+    <div class="section-title">
+      <h2>Тарифы</h2>
+      <p>Выберите подходящий план подготовки</p>
+    </div>
+    <div class="pricing">
+      <div class="plan">
+        <h3>Базовый</h3>
+        <div class="plan-price"><span class="amount">2 990</span><span class="period">/ мес</span></div>
+        <ul class="plan-features">
+          <li>2–3 занятия в неделю</li>
+          <li>Доступ к видеоурокам</li>
+          <li>Домашние задания</li>
+          <li>Чат с куратором</li>
+        </ul>
+        <button class="plan-btn secondary">Выбрать</button>
+      </div>
+      <div class="plan popular">
+        <div class="plan-badge">Рекомендуем</div>
+        <h3>Стандарт</h3>
+        <div class="plan-price"><span class="amount">4 990</span><span class="period">/ мес</span></div>
+        <ul class="plan-features">
+          <li>3–4 занятия в неделю</li>
+          <li>Проверка ДЗ</li>
+          <li>Чат с преподавателем</li>
+          <li>Пробные экзамены</li>
+          <li>Прогресс-отчёты</li>
+        </ul>
+        <button class="plan-btn primary">Выбрать</button>
+      </div>
+      <div class="plan">
+        <h3>Премиум</h3>
+        <div class="plan-price"><span class="amount">7 990</span><span class="period">/ мес</span></div>
+        <ul class="plan-features">
+          <li>Индивидуальный план</li>
+          <li>Приоритет преподавателя</li>
+          <li>Пробные экзамены</li>
+          <li>Персональный куратор</li>
+          <li>Подготовка к олимпиадам</li>
+        </ul>
+        <button class="plan-btn secondary">Выбрать</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LMS -->
+<section class="section">
+  <div class="container">
+    <div class="lms">
+      <div>
+        <div class="lms-badge">Личный кабинет</div>
+        <h2>Удобная платформа<br><span>для обучения</span></h2>
+        <p>Расписание, задания, тесты и аналитика — всё в одном месте.</p>
+        <div class="lms-features">
+          <div class="lms-feat"><div class="lms-feat-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg></div><span>Расписание и задания</span></div>
+          <div class="lms-feat"><div class="lms-feat-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg></div><span>Материалы к ДЗ</span></div>
+          <div class="lms-feat"><div class="lms-feat-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><span>Пробные тесты</span></div>
+          <div class="lms-feat"><div class="lms-feat-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div><span>Аналитика прогресса</span></div>
+        </div>
+        <a href="#" class="lms-link">Подробнее о платформе →</a>
+      </div>
+      <div class="lms-mockup">
+        <div class="lms-card">
+          <div class="lms-card-bar">
+            <div class="dot dot-red"></div><div class="dot dot-yellow"></div><div class="dot dot-green"></div>
+            <span>LMS Dashboard</span>
+          </div>
+          <div class="lms-card-body">
+            <div class="lms-row">
+              <div class="lms-row-left"><div class="lms-row-icon blue">М</div><div class="lms-row-text"><div class="name">Математика</div><div class="theme">Тема 12</div></div></div>
+              <div class="lms-row-pct green">85%</div>
+            </div>
+            <div class="lms-row">
+              <div class="lms-row-left"><div class="lms-row-icon red">Р</div><div class="lms-row-text"><div class="name">Русский язык</div><div class="theme">Тема 8</div></div></div>
+              <div class="lms-row-pct green">72%</div>
+            </div>
+            <div class="lms-row">
+              <div class="lms-row-left"><div class="lms-row-icon violet">Ф</div><div class="lms-row-text"><div class="name">Физика</div><div class="theme">Тема 5</div></div></div>
+              <div class="lms-row-pct orange">91%</div>
+            </div>
+          </div>
+          <div class="lms-progress">
+            <div class="lms-progress-label">Прогресс подготовки</div>
+            <div class="lms-progress-bar"><div class="lms-progress-fill"></div></div>
+            <div class="lms-progress-pct">72%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section section-alt" id="trial">
+  <div class="container">
+    <div class="cta">
+      <div class="cta-inner">
+        <div>
+          <div class="cta-badge">Пробный урок</div>
+          <h2>Первый урок бесплатно</h2>
+          <p class="cta-desc">Познакомьтесь с преподавателем и форматом обучения</p>
+          <ul class="cta-list">
+            <li>Бесплатная диагностика</li>
+            <li>Индивидуальный план</li>
+            <li>Онлайн и оффлайн</li>
+          </ul>
+        </div>
+        <div>
+          <form class="cta-form" onsubmit="event.preventDefault();document.getElementById('toast').classList.add('show');setTimeout(()=>document.getElementById('toast').classList.remove('show'),4000);this.reset()">
+            <div class="field"><label>Имя</label><input type="text" placeholder="Ваше имя" required></div>
+            <div class="field"><label>Телефон</label><input type="tel" placeholder="+7 (___) ___-__-__" required></div>
+            <div class="field"><label>Предмет</label><select><option>Математика</option><option>Русский язык</option><option>Физика</option><option>Химия</option><option>Информатика</option><option>Обществознание</option><option>Английский язык</option><option>Биология</option></select></div>
+            <button type="submit" class="submit">Записаться</button>
+            <p class="note">Нажимая кнопку, вы соглашаетесь с политикой обработки данных</p>
+          </form>
+          <div id="toast" class="toast">Заявка отправлена! Мы свяжемся с вами в ближайшее время.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <div class="logo-icon"><svg viewBox="0 0 20 20"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0z"/></svg></div>
+          <span>Репетиторский центр</span>
+        </div>
+        <p class="footer-about">Подготовка к ЕГЭ и ОГЭ с персональным подходом к каждому ученику.</p>
+      </div>
+      <div>
+        <h4>Репетиторский центр</h4>
+        <ul><li><a href="#">Проекты</a></li><li><a href="#">Презентация</a></li><li><a href="#pricing">Тарифы</a></li></ul>
+      </div>
+      <div>
+        <h4>Меню</h4>
+        <ul><li><a href="#">Вопросы и ответы</a></li><li><a href="#">Онлайн и оффлайн</a></li><li><a href="#">Контакты</a></li></ul>
+      </div>
+      <div>
+        <h4>Поддержка</h4>
+        <ul><li><a href="#">Помощь</a></li><li><a href="#">Оферта</a></li><li><a href="#">Политика конфиденциальности</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Репетиторский центр. Все права защищены.</div>
+      <div class="footer-social">
+        <a href="#"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.492-1.302.48-.428-.013-1.252-.242-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+        <a href="#"><svg viewBox="0 0 24 24"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.864-.525-2.05-1.727-1.033-1-1.49-1.135-1.744-1.135-.356 0-.458.102-.458.593v1.575c0 .424-.135.678-1.253.678-1.846 0-3.896-1.118-5.339-3.202-2.17-3.042-2.763-5.32-2.763-5.778 0-.254.102-.491.593-.491h1.744c.44 0 .61.203.78.678.863 2.49 2.303 4.675 2.896 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.204.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.253-1.406 2.15-3.574 2.15-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.643-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.779 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg></a>
+        <a href="#"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Sticky header shadow
+window.addEventListener('scroll',()=>{
+  document.getElementById('header').classList.toggle('scrolled',window.scrollY>20);
+});
+// Smooth scroll for anchors
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}
+  });
+});
+</script>
+</body>
+</html>
